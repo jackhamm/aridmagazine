@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Poem from '../../components/Poem.astro';
+
+export async function getStaticPaths() {
+  const poems = await getCollection('poems', ({ data }) => !data.draft);
+  return poems.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+<BaseLayout title={`${entry.data.title} — ${entry.data.author}`} description={`A poem by ${entry.data.author}.`}>
+  <article class="prose">
+    <Poem title={entry.data.title} author={entry.data.author} body={entry.body ?? ''} />
+    {entry.data.note && (
+      <p style="margin-top: 3rem; font-size: 0.9rem; color: var(--muted); font-style: italic; border-top: 1px solid var(--rule); padding-top: 1rem;">
+        {entry.data.note}
+      </p>
+    )}
+    <p style="margin-top: 3rem;">
+      <a href="/issues">← back to issues</a>
+    </p>
+  </article>
+</BaseLayout>

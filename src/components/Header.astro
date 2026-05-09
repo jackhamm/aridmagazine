@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.svg';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/issues', label: 'Issues' },
+  { href: '/about', label: 'About' },
+  { href: '/submissions', label: 'Submissions' },
+  { href: '/masthead', label: 'Masthead' },
+];
+---
+<header class="site-header">
+  <div class="page site-header__inner">
+    <a href="/" class="site-header__logo" aria-label="Arid Magazine — home">
+      <Image src={logo} alt="Arid Magazine" width={220} />
+    </a>
+    <nav class="nav" aria-label="Primary">
+      {links.map((l) => {
+        const norm = l.href.replace(/\/$/, '') || '/';
+        const current = norm === path ? 'page' : undefined;
+        return <a href={l.href} aria-current={current}>{l.label}</a>;
+      })}
+    </nav>
+  </div>
+</header>

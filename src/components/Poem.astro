@@ -1,0 +1,18 @@
+---
+// Renders a poem with authored whitespace preserved exactly.
+// `body` is raw text (e.g. `entry.body` from the poems collection).
+interface Props {
+  title?: string;
+  author?: string;
+  body: string;
+}
+const { title, author, body } = Astro.props;
+const text = body.replace(/^\n+/, '').replace(/\n+$/, '');
+const escaped = text
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;');
+---
+{title && <h1>{title}</h1>}
+{author && <p class="byline">by {author}</p>}
+<div class="poem" set:html={escaped}></div>

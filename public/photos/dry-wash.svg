@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="s2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c8b89a"/>
+      <stop offset="100%" stop-color="#d9c9ad"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b89878"/>
+      <stop offset="100%" stop-color="#7a5a3c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#s2)"/>
+  <path d="M 0 420 L 180 380 L 360 410 L 540 360 L 740 400 L 940 370 L 1200 410 L 1200 520 L 0 520 Z" fill="#7a5a3c" opacity="0.7"/>
+  <rect y="500" width="1200" height="400" fill="url(#g2)"/>
+  <!-- dry wash channel -->
+  <path d="M -50 700 Q 200 660 400 690 T 800 700 T 1250 720 L 1250 900 L -50 900 Z" fill="#a8865a"/>
+  <path d="M 100 740 Q 300 720 500 745 T 900 760" stroke="#8a6a44" stroke-width="3" fill="none" opacity="0.6"/>
+  <path d="M 200 780 Q 400 760 600 785 T 1000 800" stroke="#8a6a44" stroke-width="2" fill="none" opacity="0.4"/>
+</svg>

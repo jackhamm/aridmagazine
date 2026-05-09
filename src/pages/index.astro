@@ -1,0 +1,91 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const issues = (await getCollection('issues', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.number - a.data.number);
+const current = issues[0];
+
+const photos = (await getCollection('photos', ({ data }) => !data.draft)).slice(0, 3);
+const poems = (await getCollection('poems', ({ data }) => !data.draft)).slice(0, 2);
+const proseAll = (await getCollection('prose', ({ data }) => !data.draft)).slice(0, 1);
+---
+<BaseLayout title="Arid" description="A literary and visual magazine of the desert Southwest.">
+  <section class="page hero">
+    <div class="hero__kicker">A Quarterly of the Desert Southwest</div>
+    <h1 class="hero__title">Arid</h1>
+    <p class="hero__lede">
+      Letters and art from the basin and range — Nevada, Utah, Arizona, New Mexico,
+      west Texas, eastern California. Dust under the fingernails. Heat in the syntax.
+    </p>
+  </section>
+
+  {current && (
+    <section class="page">
+      <div class="section-head">
+        <h2>Current Issue</h2>
+        <div class="section-head__rule"></div>
+        <div style="font-family: var(--display); font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);">
+          № {String(current.data.number).padStart(2, '0')} · {current.data.season}
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2.5rem; align-items: start;">
+        <a href={`/issues/${current.id}`} class="card" style="border:0;">
+          <div class="card__media" style="aspect-ratio: 3/4;">
+            {current.data.cover && <img src={current.data.cover} alt={current.data.coverAlt ?? current.data.title} loading="eager" />}
+          </div>
+        </a>
+        <div>
+          <h2 style="font-size: clamp(1.8rem, 4vw, 2.6rem); margin-top: 0;">{current.data.title}</h2>
+          {current.data.tagline && <p style="font-style: italic; color: var(--muted); font-size: 1.1rem;">{current.data.tagline}</p>}
+          <p>
+            <a href={`/issues/${current.id}`}>Open the issue →</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="page">
+    <div class="section-head">
+      <h2>Poetry</h2>
+      <div class="section-head__rule"></div>
+    </div>
+    <div class="grid">
+      {poems.map((p) => (
+        <a class="card" href={`/poems/${p.id}`}>
+          <div class="card__kicker">Poem</div>
+          <div class="card__title">{p.data.title}</div>
+          <div class="card__byline">{p.data.author}</div>
+        </a>
+      ))}
+      {proseAll.map((p) => (
+        <a class="card" href={`/prose/${p.id}`}>
+          <div class="card__kicker">{p.data.kind}</div>
+          <div class="card__title">{p.data.title}</div>
+          <div class="card__byline">{p.data.author}</div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="section-head">
+      <h2>Photography</h2>
+      <div class="section-head__rule"></div>
+    </div>
+    <div class="grid">
+      {photos.map((ph) => (
+        <figure class="card">
+          <div class="card__media">
+            <img src={ph.data.src} alt={ph.data.alt} loading="lazy" />
+          </div>
+          <div class="card__kicker">Photograph</div>
+          <div class="card__title">{ph.data.title}</div>
+          <div class="card__byline">{ph.data.photographer}{ph.data.location ? ` · ${ph.data.location}` : ''}</div>
+        </figure>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

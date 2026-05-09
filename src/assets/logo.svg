@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160" role="img" aria-label="Arid Magazine">
+  <title>Arid</title>
+  <defs>
+    <style>
+      .ink { fill: #2a1d14; }
+      .rust { fill: #a8462a; }
+      .sun { fill: #d98b3a; }
+    </style>
+  </defs>
+
+  <!-- Sun disc -->
+  <circle class="sun" cx="240" cy="46" r="22"/>
+
+  <!-- Mesa / horizon silhouette -->
+  <path class="ink" d="
+    M 40 92
+    L 110 92
+    L 122 78 L 178 78 L 188 84
+    L 230 84
+    L 244 70 L 296 70 L 306 76
+    L 352 76
+    L 366 86 L 410 86 L 422 92
+    L 440 92
+    L 440 100 L 40 100 Z"/>
+
+  <!-- Wordmark: ARID, slab-serif feel via geometric paths -->
+  <g class="ink" transform="translate(60 138)">
+    <!-- A -->
+    <path d="M 0 0 L 18 -42 L 32 -42 L 50 0 L 38 0 L 34 -10 L 16 -10 L 12 0 Z M 19 -19 L 31 -19 L 25 -34 Z"/>
+    <!-- R -->
+    <path d="M 64 0 L 64 -42 L 88 -42 Q 102 -42 102 -30 Q 102 -20 92 -17 L 104 0 L 91 0 L 81 -15 L 75 -15 L 75 0 Z M 75 -33 L 75 -23 L 87 -23 Q 91 -23 91 -28 Q 91 -33 87 -33 Z"/>
+    <!-- I -->
+    <path d="M 118 0 L 118 -42 L 130 -42 L 130 0 Z"/>
+    <!-- D -->
+    <path d="M 144 0 L 144 -42 L 166 -42 Q 188 -42 188 -21 Q 188 0 166 0 Z M 155 -33 L 155 -9 L 165 -9 Q 177 -9 177 -21 Q 177 -33 165 -33 Z"/>
+  </g>
+
+  <!-- Subtitle hairline -->
+  <line x1="60" y1="148" x2="420" y2="148" stroke="#a8462a" stroke-width="0.75"/>
+  <text x="240" y="158" text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="9" letter-spacing="6" fill="#a8462a">DESERT LETTERS &amp; ART</text>
+</svg>

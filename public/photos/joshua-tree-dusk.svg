@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a3854"/>
+      <stop offset="40%" stop-color="#a8462a"/>
+      <stop offset="70%" stop-color="#d98b3a"/>
+      <stop offset="100%" stop-color="#e6c08a"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5a3a26"/>
+      <stop offset="100%" stop-color="#1f140d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="1500" fill="url(#sky)"/>
+  <circle cx="820" cy="540" r="80" fill="#f6d18a" opacity="0.92"/>
+  <!-- distant range -->
+  <path d="M 0 900 L 200 820 L 380 870 L 560 800 L 760 860 L 980 820 L 1200 880 L 1200 1000 L 0 1000 Z" fill="#3d2a1f" opacity="0.85"/>
+  <path d="M 0 970 L 240 920 L 480 960 L 720 910 L 980 950 L 1200 930 L 1200 1100 L 0 1100 Z" fill="#2a1d14"/>
+  <rect y="1100" width="1200" height="400" fill="url(#ground)"/>
+  <!-- joshua tree silhouette -->
+  <g fill="#1a110a" transform="translate(330 580)">
+    <rect x="-12" y="0" width="24" height="520"/>
+    <path d="M -10 80 Q -90 60 -130 -10 Q -110 -50 -80 -30 Q -60 -10 -40 40 Z"/>
+    <path d="M 10 60 Q 90 40 140 -30 Q 120 -80 80 -60 Q 50 -30 30 30 Z"/>
+    <path d="M -8 200 Q -70 180 -100 130 Q -80 100 -50 120 Q -30 140 -20 180 Z"/>
+    <path d="M 8 220 Q 70 200 110 160 Q 90 130 60 150 Q 40 170 30 200 Z"/>
+    <circle cx="-100" cy="-30" r="14"/><circle cx="-130" cy="-10" r="12"/>
+    <circle cx="120" cy="-40" r="14"/><circle cx="140" cy="-20" r="12"/>
+  </g>
+  <!-- smaller cactus -->
+  <g fill="#1a110a" transform="translate(900 1080)">
+    <rect x="-8" y="0" width="16" height="60"/>
+    <path d="M -8 20 Q -36 10 -36 -20 L -28 -20 Q -28 4 -8 8 Z"/>
+    <path d="M 8 30 Q 32 20 32 -10 L 24 -10 Q 24 14 8 18 Z"/>
+  </g>
+</svg>
